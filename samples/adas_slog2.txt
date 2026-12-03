@@ -1,0 +1,9 @@
+# QNX SDP 8.0 slog2info — Automotive ADAS Brake-by-Wire (--no-inherit Priority Inversion capture)
+Jan 01 00:00:01.001  41001.1  rt_ipc       5  actuator_srv online pid=41001 chid=1 priority_inheritance=DISABLED
+Jan 01 00:00:01.004  41002.1  brake_ctl    5  adas_brake_ctl attached to actuator_srv pid=41001 chid=1 prio=58
+Jan 01 00:00:01.010  41009.1  lidar_diag   4  lidar_diag_bg burst calibration started on CPU0 prio=35
+Jan 01 00:00:01.011  41001.1  rt_ipc       2  WCET_BREACH seq=4 rtt_us=4820 client_pid=41002 prio=58
+Jan 01 00:00:01.011  41002.1  brake_ctl    2  ACTUATOR_LATENCY_ALARM seq=4 elapsed_us=4820 budget_us=500
+Jan 01 00:00:01.018  41001.1  rt_ipc       2  WCET_BREACH seq=7 rtt_us=1940 client_pid=41002 prio=58
+Jan 01 00:00:01.023  41005.1  can_gateway  3  CAN_TX_JITTER frame_delay_us=310 bus=can0
+Jan 01 00:00:01.024  41002.1  brake_ctl    5  telemetry burst complete msgs=12 max_rtt_us=4820

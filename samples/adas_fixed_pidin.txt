@@ -1,0 +1,10 @@
+# QNX SDP 8.0 pidin threads — Automotive ADAS Brake-by-Wire (FIXED: Priority Inheritance Active)
+PID    TID NAME                       PRIO STATE       BLOCKED      CPU%
+1        1 procnto-smp-instr          0f   RUNNING     -            1.0%
+41001    1 actuator_srv               58r  RUNNING     -            2.6%
+41002    1 adas_brake_ctl             58r  REPLY       41001        4.4%
+41003    1 slogger2                   15r  RECEIVE     -            0.4%
+41004    1 tracelogger                24r  RECEIVE     -            0.8%
+41005    1 can_gateway                28r  NANOSLEEP   -            5.9%
+41006    1 radar_fusion               42r  RUNNING     -            17.8%
+41009    1 lidar_diag_bg              35r  READY       -            22.1%

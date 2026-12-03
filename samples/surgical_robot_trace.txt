@@ -1,0 +1,104 @@
+# QNX SDP 8.0 traceprinter capture — Medical Surgical Robotics 1kHz Control Loop (4-core SMP)
+# Primary 1kHz kinematics -> EtherCAT servo loop runs deterministically at 16-24 us RTT (budget 250 us)
+t:0x0001 CPU:00 USR:00000000.000040s THREAD THRUNNING pid:52002 tid:1 prio:62 proc:arm_kinematics_ctl
+t:0x0002 CPU:01 USR:00000000.000050s THREAD THRUNNING pid:52005 tid:1 prio:45 proc:vision_stereo_trk
+t:0x0003 CPU:02 USR:00000000.000060s THREAD THRUNNING pid:52006 tid:1 prio:55 proc:haptic_feedback
+t:0x0004 CPU:00 USR:00000000.000100s COMM   MSG_SENDV pid:52002 tid:1 prio:62 rcv_pid:52001 chid:2 seq:1 proc:arm_kinematics_ctl
+t:0x0005 CPU:00 USR:00000000.000101s THREAD THREPLY   pid:52002 tid:1 prio:62 proc:arm_kinematics_ctl
+t:0x0006 CPU:00 USR:00000000.000103s THREAD THRUNNING pid:52001 tid:1 prio:62 proc:servo_ethercat_srv
+t:0x0007 CPU:00 USR:00000000.000104s COMM   MSG_RECEIVEV pid:52001 tid:1 prio:62 client_pid:52002 seq:1 proc:servo_ethercat_srv
+t:0x0008 CPU:00 USR:00000000.000119s COMM   MSG_REPLYV pid:52001 tid:1 prio:62 client_pid:52002 seq:1 proc:servo_ethercat_srv
+t:0x0009 CPU:00 USR:00000000.000120s THREAD THRECEIVE pid:52001 tid:1 prio:62 proc:servo_ethercat_srv
+t:0x0010 CPU:00 USR:00000000.000121s THREAD THRUNNING pid:52002 tid:1 prio:62 proc:arm_kinematics_ctl
+t:0x0011 CPU:00 USR:00000000.000190s THREAD THNANOSLEEP pid:52002 tid:1 prio:62 proc:arm_kinematics_ctl
+t:0x0012 CPU:01 USR:00000000.000600s THREAD THNANOSLEEP pid:52005 tid:1 prio:45 proc:vision_stereo_trk
+t:0x0013 CPU:02 USR:00000000.000480s THREAD THNANOSLEEP pid:52006 tid:1 prio:55 proc:haptic_feedback
+t:0x0014 CPU:00 USR:00000000.001060s THREAD THRUNNING pid:52002 tid:1 prio:62 proc:arm_kinematics_ctl
+t:0x0015 CPU:00 USR:00000000.001100s COMM   MSG_SENDV pid:52002 tid:1 prio:62 rcv_pid:52001 chid:2 seq:2 proc:arm_kinematics_ctl
+t:0x0016 CPU:00 USR:00000000.001101s THREAD THREPLY   pid:52002 tid:1 prio:62 proc:arm_kinematics_ctl
+t:0x0017 CPU:00 USR:00000000.001103s THREAD THRUNNING pid:52001 tid:1 prio:62 proc:servo_ethercat_srv
+t:0x0018 CPU:00 USR:00000000.001104s COMM   MSG_RECEIVEV pid:52001 tid:1 prio:62 client_pid:52002 seq:2 proc:servo_ethercat_srv
+t:0x0019 CPU:00 USR:00000000.001121s COMM   MSG_REPLYV pid:52001 tid:1 prio:62 client_pid:52002 seq:2 proc:servo_ethercat_srv
+t:0x0020 CPU:00 USR:00000000.001122s THREAD THRECEIVE pid:52001 tid:1 prio:62 proc:servo_ethercat_srv
+t:0x0021 CPU:00 USR:00000000.001123s THREAD THRUNNING pid:52002 tid:1 prio:62 proc:arm_kinematics_ctl
+t:0x0022 CPU:00 USR:00000000.001190s THREAD THNANOSLEEP pid:52002 tid:1 prio:62 proc:arm_kinematics_ctl
+t:0x0023 CPU:00 USR:00000000.002060s THREAD THRUNNING pid:52002 tid:1 prio:62 proc:arm_kinematics_ctl
+t:0x0024 CPU:00 USR:00000000.002100s COMM   MSG_SENDV pid:52002 tid:1 prio:62 rcv_pid:52001 chid:2 seq:3 proc:arm_kinematics_ctl
+t:0x0025 CPU:00 USR:00000000.002101s THREAD THREPLY   pid:52002 tid:1 prio:62 proc:arm_kinematics_ctl
+t:0x0026 CPU:00 USR:00000000.002103s THREAD THRUNNING pid:52001 tid:1 prio:62 proc:servo_ethercat_srv
+t:0x0027 CPU:00 USR:00000000.002104s COMM   MSG_RECEIVEV pid:52001 tid:1 prio:62 client_pid:52002 seq:3 proc:servo_ethercat_srv
+t:0x0028 CPU:00 USR:00000000.002118s COMM   MSG_REPLYV pid:52001 tid:1 prio:62 client_pid:52002 seq:3 proc:servo_ethercat_srv
+t:0x0029 CPU:00 USR:00000000.002119s THREAD THRECEIVE pid:52001 tid:1 prio:62 proc:servo_ethercat_srv
+t:0x0030 CPU:00 USR:00000000.002120s THREAD THRUNNING pid:52002 tid:1 prio:62 proc:arm_kinematics_ctl
+t:0x0031 CPU:00 USR:00000000.002190s THREAD THNANOSLEEP pid:52002 tid:1 prio:62 proc:arm_kinematics_ctl
+t:0x0032 CPU:01 USR:00000000.002300s THREAD THRUNNING pid:52005 tid:1 prio:45 proc:vision_stereo_trk
+t:0x0033 CPU:01 USR:00000000.002950s THREAD THNANOSLEEP pid:52005 tid:1 prio:45 proc:vision_stereo_trk
+t:0x0034 CPU:00 USR:00000000.003060s THREAD THRUNNING pid:52002 tid:1 prio:62 proc:arm_kinematics_ctl
+t:0x0035 CPU:00 USR:00000000.003100s COMM   MSG_SENDV pid:52002 tid:1 prio:62 rcv_pid:52001 chid:2 seq:4 proc:arm_kinematics_ctl
+t:0x0036 CPU:00 USR:00000000.003101s THREAD THREPLY   pid:52002 tid:1 prio:62 proc:arm_kinematics_ctl
+t:0x0037 CPU:00 USR:00000000.003103s THREAD THRUNNING pid:52001 tid:1 prio:62 proc:servo_ethercat_srv
+t:0x0038 CPU:00 USR:00000000.003104s COMM   MSG_RECEIVEV pid:52001 tid:1 prio:62 client_pid:52002 seq:4 proc:servo_ethercat_srv
+t:0x0039 CPU:00 USR:00000000.003122s COMM   MSG_REPLYV pid:52001 tid:1 prio:62 client_pid:52002 seq:4 proc:servo_ethercat_srv
+t:0x0040 CPU:00 USR:00000000.003123s THREAD THRECEIVE pid:52001 tid:1 prio:62 proc:servo_ethercat_srv
+t:0x0041 CPU:00 USR:00000000.003124s THREAD THRUNNING pid:52002 tid:1 prio:62 proc:arm_kinematics_ctl
+t:0x0042 CPU:00 USR:00000000.003190s THREAD THNANOSLEEP pid:52002 tid:1 prio:62 proc:arm_kinematics_ctl
+t:0x0043 CPU:02 USR:00000000.003400s THREAD THRUNNING pid:52006 tid:1 prio:55 proc:haptic_feedback
+t:0x0044 CPU:02 USR:00000000.003850s THREAD THNANOSLEEP pid:52006 tid:1 prio:55 proc:haptic_feedback
+t:0x0045 CPU:00 USR:00000000.004060s THREAD THRUNNING pid:52002 tid:1 prio:62 proc:arm_kinematics_ctl
+t:0x0046 CPU:00 USR:00000000.004100s COMM   MSG_SENDV pid:52002 tid:1 prio:62 rcv_pid:52001 chid:2 seq:5 proc:arm_kinematics_ctl
+t:0x0047 CPU:00 USR:00000000.004101s THREAD THREPLY   pid:52002 tid:1 prio:62 proc:arm_kinematics_ctl
+t:0x0048 CPU:00 USR:00000000.004103s THREAD THRUNNING pid:52001 tid:1 prio:62 proc:servo_ethercat_srv
+t:0x0049 CPU:00 USR:00000000.004104s COMM   MSG_RECEIVEV pid:52001 tid:1 prio:62 client_pid:52002 seq:5 proc:servo_ethercat_srv
+t:0x0050 CPU:00 USR:00000000.004124s COMM   MSG_REPLYV pid:52001 tid:1 prio:62 client_pid:52002 seq:5 proc:servo_ethercat_srv
+t:0x0051 CPU:00 USR:00000000.004125s THREAD THRECEIVE pid:52001 tid:1 prio:62 proc:servo_ethercat_srv
+t:0x0052 CPU:00 USR:00000000.004126s THREAD THRUNNING pid:52002 tid:1 prio:62 proc:arm_kinematics_ctl
+t:0x0053 CPU:00 USR:00000000.004195s THREAD THNANOSLEEP pid:52002 tid:1 prio:62 proc:arm_kinematics_ctl
+t:0x0054 CPU:03 USR:00000000.004400s THREAD THRUNNING pid:52003 tid:1 prio:15 proc:slogger2
+t:0x0055 CPU:03 USR:00000000.004780s THREAD THRECEIVE pid:52003 tid:1 prio:15 proc:slogger2
+t:0x0056 CPU:00 USR:00000000.005060s THREAD THRUNNING pid:52002 tid:1 prio:62 proc:arm_kinematics_ctl
+t:0x0057 CPU:00 USR:00000000.005100s COMM   MSG_SENDV pid:52002 tid:1 prio:62 rcv_pid:52001 chid:2 seq:6 proc:arm_kinematics_ctl
+t:0x0058 CPU:00 USR:00000000.005101s THREAD THREPLY   pid:52002 tid:1 prio:62 proc:arm_kinematics_ctl
+t:0x0059 CPU:00 USR:00000000.005103s THREAD THRUNNING pid:52001 tid:1 prio:62 proc:servo_ethercat_srv
+t:0x0060 CPU:00 USR:00000000.005104s COMM   MSG_RECEIVEV pid:52001 tid:1 prio:62 client_pid:52002 seq:6 proc:servo_ethercat_srv
+t:0x0061 CPU:00 USR:00000000.005117s COMM   MSG_REPLYV pid:52001 tid:1 prio:62 client_pid:52002 seq:6 proc:servo_ethercat_srv
+t:0x0062 CPU:00 USR:00000000.005118s THREAD THRECEIVE pid:52001 tid:1 prio:62 proc:servo_ethercat_srv
+t:0x0063 CPU:00 USR:00000000.005119s THREAD THRUNNING pid:52002 tid:1 prio:62 proc:arm_kinematics_ctl
+t:0x0064 CPU:00 USR:00000000.005190s THREAD THNANOSLEEP pid:52002 tid:1 prio:62 proc:arm_kinematics_ctl
+t:0x0065 CPU:00 USR:00000000.006060s THREAD THRUNNING pid:52002 tid:1 prio:62 proc:arm_kinematics_ctl
+t:0x0066 CPU:00 USR:00000000.006100s COMM   MSG_SENDV pid:52002 tid:1 prio:62 rcv_pid:52001 chid:2 seq:7 proc:arm_kinematics_ctl
+t:0x0067 CPU:00 USR:00000000.006101s THREAD THREPLY   pid:52002 tid:1 prio:62 proc:arm_kinematics_ctl
+t:0x0068 CPU:00 USR:00000000.006103s THREAD THRUNNING pid:52001 tid:1 prio:62 proc:servo_ethercat_srv
+t:0x0069 CPU:00 USR:00000000.006104s COMM   MSG_RECEIVEV pid:52001 tid:1 prio:62 client_pid:52002 seq:7 proc:servo_ethercat_srv
+t:0x0070 CPU:00 USR:00000000.006120s COMM   MSG_REPLYV pid:52001 tid:1 prio:62 client_pid:52002 seq:7 proc:servo_ethercat_srv
+t:0x0071 CPU:00 USR:00000000.006121s THREAD THRECEIVE pid:52001 tid:1 prio:62 proc:servo_ethercat_srv
+t:0x0072 CPU:00 USR:00000000.006122s THREAD THRUNNING pid:52002 tid:1 prio:62 proc:arm_kinematics_ctl
+t:0x0073 CPU:00 USR:00000000.006190s THREAD THNANOSLEEP pid:52002 tid:1 prio:62 proc:arm_kinematics_ctl
+t:0x0074 CPU:00 USR:00000000.007060s THREAD THRUNNING pid:52002 tid:1 prio:62 proc:arm_kinematics_ctl
+t:0x0075 CPU:00 USR:00000000.007100s COMM   MSG_SENDV pid:52002 tid:1 prio:62 rcv_pid:52001 chid:2 seq:8 proc:arm_kinematics_ctl
+t:0x0076 CPU:00 USR:00000000.007101s THREAD THREPLY   pid:52002 tid:1 prio:62 proc:arm_kinematics_ctl
+t:0x0077 CPU:00 USR:00000000.007103s THREAD THRUNNING pid:52001 tid:1 prio:62 proc:servo_ethercat_srv
+t:0x0078 CPU:00 USR:00000000.007104s COMM   MSG_RECEIVEV pid:52001 tid:1 prio:62 client_pid:52002 seq:8 proc:servo_ethercat_srv
+t:0x0079 CPU:00 USR:00000000.007119s COMM   MSG_REPLYV pid:52001 tid:1 prio:62 client_pid:52002 seq:8 proc:servo_ethercat_srv
+t:0x0080 CPU:00 USR:00000000.007120s THREAD THRECEIVE pid:52001 tid:1 prio:62 proc:servo_ethercat_srv
+t:0x0081 CPU:00 USR:00000000.007121s THREAD THRUNNING pid:52002 tid:1 prio:62 proc:arm_kinematics_ctl
+t:0x0082 CPU:00 USR:00000000.007190s THREAD THNANOSLEEP pid:52002 tid:1 prio:62 proc:arm_kinematics_ctl
+t:0x0083 CPU:01 USR:00000000.007400s THREAD THRUNNING pid:52005 tid:1 prio:45 proc:vision_stereo_trk
+t:0x0084 CPU:01 USR:00000000.008050s THREAD THNANOSLEEP pid:52005 tid:1 prio:45 proc:vision_stereo_trk
+t:0x0085 CPU:00 USR:00000000.008060s THREAD THRUNNING pid:52002 tid:1 prio:62 proc:arm_kinematics_ctl
+t:0x0086 CPU:00 USR:00000000.008100s COMM   MSG_SENDV pid:52002 tid:1 prio:62 rcv_pid:52001 chid:2 seq:9 proc:arm_kinematics_ctl
+t:0x0087 CPU:00 USR:00000000.008101s THREAD THREPLY   pid:52002 tid:1 prio:62 proc:arm_kinematics_ctl
+t:0x0088 CPU:00 USR:00000000.008103s THREAD THRUNNING pid:52001 tid:1 prio:62 proc:servo_ethercat_srv
+t:0x0089 CPU:00 USR:00000000.008104s COMM   MSG_RECEIVEV pid:52001 tid:1 prio:62 client_pid:52002 seq:9 proc:servo_ethercat_srv
+t:0x0090 CPU:00 USR:00000000.008123s COMM   MSG_REPLYV pid:52001 tid:1 prio:62 client_pid:52002 seq:9 proc:servo_ethercat_srv
+t:0x0091 CPU:00 USR:00000000.008124s THREAD THRECEIVE pid:52001 tid:1 prio:62 proc:servo_ethercat_srv
+t:0x0092 CPU:00 USR:00000000.008125s THREAD THRUNNING pid:52002 tid:1 prio:62 proc:arm_kinematics_ctl
+t:0x0093 CPU:00 USR:00000000.008190s THREAD THNANOSLEEP pid:52002 tid:1 prio:62 proc:arm_kinematics_ctl
+t:0x0094 CPU:00 USR:00000000.009060s THREAD THRUNNING pid:52002 tid:1 prio:62 proc:arm_kinematics_ctl
+t:0x0095 CPU:00 USR:00000000.009100s COMM   MSG_SENDV pid:52002 tid:1 prio:62 rcv_pid:52001 chid:2 seq:10 proc:arm_kinematics_ctl
+t:0x0096 CPU:00 USR:00000000.009101s THREAD THREPLY   pid:52002 tid:1 prio:62 proc:arm_kinematics_ctl
+t:0x0097 CPU:00 USR:00000000.009103s THREAD THRUNNING pid:52001 tid:1 prio:62 proc:servo_ethercat_srv
+t:0x0098 CPU:00 USR:00000000.009104s COMM   MSG_RECEIVEV pid:52001 tid:1 prio:62 client_pid:52002 seq:10 proc:servo_ethercat_srv
+t:0x0099 CPU:00 USR:00000000.009116s COMM   MSG_REPLYV pid:52001 tid:1 prio:62 client_pid:52002 seq:10 proc:servo_ethercat_srv
+t:0x0100 CPU:00 USR:00000000.009117s THREAD THRECEIVE pid:52001 tid:1 prio:62 proc:servo_ethercat_srv
+t:0x0101 CPU:00 USR:00000000.009118s THREAD THRUNNING pid:52002 tid:1 prio:62 proc:arm_kinematics_ctl
+t:0x0102 CPU:00 USR:00000000.009190s THREAD THNANOSLEEP pid:52002 tid:1 prio:62 proc:arm_kinematics_ctl

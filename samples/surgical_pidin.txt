@@ -1,0 +1,10 @@
+# QNX SDP 8.0 pidin threads — Medical Surgical Robotics 1kHz Control Loop (Auxiliary SEND/REPLY Deadlock Cycle!)
+PID    TID NAME                       PRIO STATE       BLOCKED      CPU%
+1        1 procnto-smp-instr          0f   RUNNING     -            0.9%
+52001    1 servo_ethercat_srv         62r  RECEIVE     -            5.4%
+52002    1 arm_kinematics_ctl         62r  NANOSLEEP   -            6.1%
+52003    1 slogger2                   15r  RECEIVE     -            0.3%
+52005    1 vision_stereo_trk          45r  RUNNING     -            14.2%
+52006    1 haptic_feedback            55r  NANOSLEEP   -            4.8%
+52010    1 force_cal_daemon           30r  REPLY       52011        0.0%
+52011    1 safety_watchdog            30r  SEND        52010        0.0%

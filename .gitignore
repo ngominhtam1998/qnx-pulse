@@ -1,0 +1,7 @@
+node_modules/
+*.ifs
+*.kev
+*.o
+.DS_Store
+Thumbs.db
+qnx-target/build/

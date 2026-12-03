@@ -1,0 +1,6 @@
+# QNX SDP 8.0 slog2info — Medical Surgical Robotics 1kHz Control Loop
+Jan 01 00:00:10.001  52001.1  ethercat_srv  5  1kHz EtherCAT cyclic sync online pid=52001 prio=62
+Jan 01 00:00:10.002  52002.1  kinematics    5  6-DOF inverse kinematics loop locked at 1000Hz (p99=24us)
+Jan 01 00:00:10.005  52010.1  force_cal     3  waiting synchronously on safety_watchdog pid=52011 for torque offset
+Jan 01 00:00:10.006  52011.1  watchdog      1  IPC_DEADLOCK_WATCHDOG_TIMEOUT circular SEND/REPLY detected pid=52010 peer=52011
+Jan 01 00:00:10.008  52006.1  haptic_fb     5  surgeon console force reflection nominal jitter_us=6

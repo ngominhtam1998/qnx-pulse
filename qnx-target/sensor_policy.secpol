@@ -1,0 +1,17 @@
+# QNX 8.0 Security Policy (secpol) for ADAS Sensor-Actuator IPC Microservice
+# Compile on QNX SDP 8.0 host: secpol -o sensor_policy.secpol sensor_policy.secpol.cfg
+
+allow_attach_channel actuator_t;
+
+type actuator_t {
+    # Bounded real-time priority scheduling only; all hazardous root abilities denied
+    ability nonroot/priority:10-63;
+    ability nonroot/slog2;
+    channel_create;
+}
+
+type sensor_t {
+    ability nonroot/priority:10-63;
+    ability nonroot/slog2;
+    connect_attach actuator_t;
+}

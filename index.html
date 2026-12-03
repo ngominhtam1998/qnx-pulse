@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QNX-PULSE — QNX SDP 8.0 Host Developer Studio &amp; RTOS Auditor</title>
+  <meta name="description" content="Zero-dependency QNX SDP 8.0 Host Developer Studio: mkifs/secpol hardening linter, traceprinter multi-core Gantt & Priority Inversion debugger, pidin deadlock cycle finder, slog2 fault correlator, and interactive 6-step QNX 8.0 codelab.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23080c12'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%2300d4ff' stroke-width='3'/%3E%3Cpath d='M8 34h12l6-18 10 32 7-20 5 6h8' fill='none' stroke='%2300d4ff' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='36' cy='48' r='3.5' fill='%2310b981'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Command Header -->
+    <header class="topbar">
+      <div class="brand-group">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="32" height="32">
+            <rect x="2" y="2" width="36" height="36" rx="9" fill="#0d1522" stroke="#00d4ff" stroke-width="2"/>
+            <path d="M7 22h7l4-11 6 19 4-12 3 4h4" fill="none" stroke="#00d4ff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-row">
+            <h1>QNX-PULSE</h1>
+            <span class="badge badge-cyan">SDP 8.0 HOST STUDIO</span>
+          </div>
+          <p class="brand-sub">Deterministic IPC · Priority-Inversion Debugger · mkifs/secpol Linter · Codelab</p>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div class="preset-switcher" role="group" aria-label="Telemetry Scenarios">
+          <button class="preset-btn active" data-preset="adas_bug" id="btn-preset-adas-bug">
+            <span class="dot dot-red"></span>ADAS Bug (4,820 µs PI)
+          </button>
+          <button class="preset-btn" data-preset="adas_fixed" id="btn-preset-adas-fixed">
+            <span class="dot dot-green"></span>ADAS Fixed (18 µs PI)
+          </button>
+          <button class="preset-btn" data-preset="surgical" id="btn-preset-surgical">
+            <span class="dot dot-amber"></span>Surgical 1kHz (Deadlock)
+          </button>
+        </div>
+
+        <label class="wcet-input-wrap" title="Worst-Case Execution Time threshold in microseconds">
+          <span>WCET</span>
+          <input type="number" id="wcet-input" value="500" min="10" max="50000" step="10">
+          <span>µs</span>
+        </label>
+
+        <div class="gate-pill fail" id="global-gate-pill" aria-live="polite">
+          <span class="gate-dot"></span>
+          <span id="global-gate-text">CI GATE: FAIL</span>
+        </div>
+
+        <button class="btn btn-secondary" id="btn-export-md" title="Download Markdown RTOS Audit Report">
+          Export Report .md
+        </button>
+      </div>
+    </header>
+
+    <!-- Primary Tab Navigation -->
+    <nav class="tabbar" role="tablist" aria-label="QNX-PULSE Views">
+      <button class="tab-btn active" role="tab" aria-selected="true" data-tab="trace" id="tab-btn-trace">
+        <span class="tab-num">01</span>
+        <span>RTOS Trace &amp; IPC Timeline</span>
+        <span class="tab-badge badge-red" id="tab-badge-trace">2 PI</span>
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="mkifs" id="tab-btn-mkifs">
+        <span class="tab-num">02</span>
+        <span>mkifs &amp; secpol Hardening Linter</span>
+        <span class="tab-badge badge-green" id="tab-badge-mkifs">100/100</span>
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="correlator" id="tab-btn-correlator">
+        <span class="tab-num">03</span>
+        <span>pidin Deadlock &amp; slog2 Correlator</span>
+        <span class="tab-badge badge-amber" id="tab-badge-correlator">3 CRIT</span>
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="codelab" id="tab-btn-codelab">
+        <span class="tab-num">04</span>
+        <span>Interactive 6-Step QNX 8.0 Codelab</span>
+        <span class="tab-badge badge-cyan" id="tab-badge-codelab">0/6</span>
+      </button>
+    </nav>
+
+    <!-- Main Workspace -->
+    <main class="workspace">
+      <!-- ==================== TAB 1: RTOS TRACE & IPC TIMELINE ==================== -->
+      <section class="tab-panel active" id="panel-trace" role="tabpanel">
+        <div class="kpi-grid" id="trace-kpi-grid">
+          <div class="kpi-card" id="kpi-max-wcet">
+            <span class="kpi-label">Max Observed WCET</span>
+            <strong class="kpi-value" id="val-max-wcet">--</strong>
+            <span class="kpi-meta" id="meta-max-wcet">Budget: 500 µs</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">p99 IPC Round-Trip</span>
+            <strong class="kpi-value" id="val-p99">--</strong>
+            <span class="kpi-meta" id="meta-p99">Synchronous MsgSend→Reply</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">p50 / p95 Latency</span>
+            <strong class="kpi-value" id="val-p50-p95">--</strong>
+            <span class="kpi-meta" id="meta-mean">Mean: --</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">WCET Breaches</span>
+            <strong class="kpi-value" id="val-breaches">--</strong>
+            <span class="kpi-meta" id="meta-breaches">Threshold violations</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Priority Inversions</span>
+            <strong class="kpi-value" id="val-inversions">--</strong>
+            <span class="kpi-meta" id="meta-inversions">SMP preemption detector</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">IPC Round-Trips</span>
+            <strong class="kpi-value" id="val-tx-count">--</strong>
+            <span class="kpi-meta" id="meta-events">Kernel trace events</span>
+          </div>
+        </div>
+
+        <div class="diagnostic-banner" id="trace-diagnostic-banner"></div>
+
+        <!-- Multi-Core Gantt Card -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>Multi-Core QNX 8.0 SMP CPU Scheduling Gantt &amp; IPC Window</h2>
+              <p class="card-sub">Visualizing <code>procnto-smp-instr</code> thread scheduling slices (<code>THRUNNING</code>) across SMP cores with synchronous <code>MsgSend → MsgReply</code> overlays</p>
+            </div>
+            <div class="toolbar-inline">
+              <button class="btn btn-sm btn-accent" id="btn-focus-inversion">Focus Inversion Window</button>
+              <label class="zoom-wrap">
+                <span>Zoom</span>
+                <input type="range" id="gantt-zoom" min="1" max="8" step="0.5" value="1">
+                <span id="gantt-zoom-val">1.0x</span>
+              </label>
+              <label class="zoom-wrap">
+                <span>Pan</span>
+                <input type="range" id="gantt-pan" min="0" max="100" step="1" value="0">
+              </label>
+              <button class="btn btn-sm btn-secondary" id="btn-reset-gantt">Reset</button>
+            </div>
+          </div>
+          <div class="legend-strip" id="gantt-legend"></div>
+          <div class="canvas-stage" id="gantt-stage">
+            <canvas id="gantt-canvas" height="250"></canvas>
+            <div class="canvas-tooltip hidden" id="gantt-tooltip"></div>
+          </div>
+        </div>
+
+        <!-- Bottom Analytics Row -->
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>IPC Latency Scatter &amp; WCET Threshold</h2>
+                <p class="card-sub">Per-sequence round-trip latency (µs) plotted against deterministic WCET budget</p>
+              </div>
+              <div class="toolbar-inline">
+                <button class="btn btn-sm btn-secondary active" id="btn-scale-linear">Linear</button>
+                <button class="btn btn-sm btn-secondary" id="btn-scale-log">Log10</button>
+              </div>
+            </div>
+            <div class="canvas-stage">
+              <canvas id="scatter-canvas" height="240"></canvas>
+              <div class="canvas-tooltip hidden" id="scatter-tooltip"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>Synchronous IPC Transactions &amp; Custom Telemetry Import</h2>
+                <p class="card-sub">Inspect parsed <code>COMM</code> round-trips or drop/paste your own QNX 8.0 captures</p>
+              </div>
+              <button class="btn btn-sm btn-secondary" id="btn-toggle-import">Import / Paste Files</button>
+            </div>
+
+            <div class="import-drawer hidden" id="custom-import-drawer">
+              <div class="import-grid">
+                <label class="import-field">
+                  <span>traceprinter output (.txt) <input type="file" id="file-trace" accept=".txt,.log"></span>
+                  <textarea id="paste-trace" rows="4" placeholder="Paste QNX traceprinter lines here..."></textarea>
+                </label>
+                <label class="import-field">
+                  <span>pidin threads (.txt) <input type="file" id="file-pidin" accept=".txt,.log"></span>
+                  <textarea id="paste-pidin" rows="4" placeholder="Paste QNX pidin threads output here..."></textarea>
+                </label>
+                <label class="import-field">
+                  <span>slog2info (.txt) <input type="file" id="file-slog2" accept=".txt,.log"></span>
+                  <textarea id="paste-slog2" rows="4" placeholder="Paste QNX slog2info lines here..."></textarea>
+                </label>
+              </div>
+              <div class="import-actions">
+                <button class="btn btn-sm btn-primary" id="btn-apply-custom">Analyze Custom Telemetry</button>
+                <span class="hint-text">100% local in-browser analysis — zero data leaves your host workstation.</span>
+              </div>
+            </div>
+
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Seq</th>
+                    <th>Client → Server</th>
+                    <th>Prio (C→S)</th>
+                    <th>Dispatch</th>
+                    <th>Service</th>
+                    <th>Total RTT</th>
+                    <th>Verdict</th>
+                  </tr>
+                </thead>
+                <tbody id="ipc-tx-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: MKIFS & SECPOL HARDENING LINTER ==================== -->
+      <section class="tab-panel" id="panel-mkifs" role="tabpanel">
+        <div class="card toolbar-card">
+          <div class="toolbar-left">
+            <h2>QNX SDP 8.0 <code>mkifs</code> Buildfile &amp; <code>secpol</code> Hardening Workbench</h2>
+            <p class="card-sub">Real-time 10-rule syntax, instrumentation, and least-privilege linter with auto-generated <code>.secpol</code> policy and QEMU host commands</p>
+          </div>
+          <div class="toolbar-inline">
+            <button class="btn btn-sm btn-danger" id="btn-load-broken-build">Load Broken Buildfile (9 Issues)</button>
+            <button class="btn btn-sm btn-success" id="btn-load-hardened-build">Load Hardened Buildfile (100/100)</button>
+            <label class="btn btn-sm btn-secondary file-btn">
+              Upload .build
+              <input type="file" id="file-build" accept=".build,.txt">
+            </label>
+          </div>
+        </div>
+
+        <div class="grid-2-equal">
+          <!-- Left: Editable Buildfile + 10-Rule Matrix -->
+          <div class="stack-col">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Buildfile Manifest Editor (<code>qnx8_qemu_x86_64.build</code>)</h3>
+                  <p class="card-sub">Edits re-lint instantaneously across all 10 QNX 8.0 safety &amp; syntax rules</p>
+                </div>
+                <div class="meta-pills" id="mkifs-meta-pills"></div>
+              </div>
+              <div class="code-editor-wrap">
+                <pre class="line-gutter" id="mkifs-gutter" aria-hidden="true"></pre>
+                <textarea id="mkifs-editor" class="code-editor" spellcheck="false" aria-label="QNX mkifs buildfile editor"></textarea>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3>10-Rule QNX SDP 8.0 Compliance Checklist</h3>
+                <span class="card-sub">Live pass/fail coverage</span>
+              </div>
+              <div class="rules-grid" id="mkifs-rules-matrix"></div>
+            </div>
+          </div>
+
+          <!-- Right: Score + Findings + Generated secpol + Host Commands -->
+          <div class="stack-col">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Hardening Score &amp; Diagnostics</h3>
+                  <p class="card-sub" id="mkifs-summary-sub">Analyzing manifest...</p>
+                </div>
+                <div class="score-ring" id="mkifs-score-ring">
+                  <span id="mkifs-score-val">100</span>
+                  <small>/100</small>
+                </div>
+              </div>
+              <div class="findings-list" id="mkifs-findings-list"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Auto-Generated Least-Privilege <code>.secpol</code> Policy Draft</h3>
+                  <p class="card-sub">Derived from custom application binaries declared in your buildfile</p>
+                </div>
+                <div class="toolbar-inline">
+                  <button class="btn btn-sm btn-secondary" id="btn-copy-secpol">Copy .secpol</button>
+                  <button class="btn btn-sm btn-secondary" id="btn-download-secpol">Download</button>
+                </div>
+              </div>
+              <pre class="code-block" id="secpol-draft-output"></pre>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>QNX SDP 8.0 Host Build &amp; QEMU Launch Commands</h3>
+                  <p class="card-sub">Copy-ready toolchain commands synchronized with detected target architecture</p>
+                </div>
+              </div>
+              <div class="cmd-list" id="host-commands-list"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: PIDIN DEADLOCK & SLOG2 CORRELATOR ==================== -->
+      <section class="tab-panel" id="panel-correlator" role="tabpanel">
+        <div class="kpi-grid kpi-grid-4">
+          <div class="kpi-card">
+            <span class="kpi-label">Active Target Threads</span>
+            <strong class="kpi-value" id="val-pidin-threads">--</strong>
+            <span class="kpi-meta">Parsed from <code>pidin threads</code></span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">IPC Wait-For Deadlocks</span>
+            <strong class="kpi-value" id="val-deadlocks">--</strong>
+            <span class="kpi-meta" id="meta-deadlocks">DFS cycle detector</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Priority Inversion Suspects</span>
+            <strong class="kpi-value" id="val-pidin-suspects">--</strong>
+            <span class="kpi-meta">Live REPLY/SEND snapshot</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">slog2 Critical Faults</span>
+            <strong class="kpi-value" id="val-slog2-crit">--</strong>
+            <span class="kpi-meta">Severity 0 (SHUTDOWN) – 2 (ERROR)</span>
+          </div>
+        </div>
+
+        <div class="grid-2-equal">
+          <!-- Left: Wait-For Graph + pidin Table -->
+          <div class="stack-col">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2>IPC Wait-For Graph &amp; Deadlock Cycle Visualizer</h2>
+                  <p class="card-sub">Directed <code>SEND</code> / <code>REPLY</code> blocking topology extracted from <code>pidin threads</code></p>
+                </div>
+                <span class="badge" id="graph-health-badge">CLEAN</span>
+              </div>
+              <div class="graph-stage" id="wait-graph-container"></div>
+              <div class="graph-findings" id="deadlock-callouts"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2><code>pidin threads</code> Priority &amp; State Table</h2>
+                  <p class="card-sub">Highlights blocked IPC chains and high-priority inversion waiters</p>
+                </div>
+                <div class="filter-pills" id="pidin-state-filters">
+                  <button class="pill-btn active" data-state="ALL">All</button>
+                  <button class="pill-btn" data-state="BLOCKED">Blocked Only</button>
+                  <button class="pill-btn" data-state="RUNNING">Running</button>
+                </div>
+              </div>
+              <div class="table-scroll">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>PID</th>
+                      <th>TID</th>
+                      <th>Process</th>
+                      <th>Prio</th>
+                      <th>State</th>
+                      <th>Blocked On</th>
+                      <th>CPU%</th>
+                    </tr>
+                  </thead>
+                  <tbody id="pidin-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: slog2 Fault Viewer + Correlated Findings + Markdown Export Preview -->
+          <div class="stack-col">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2><code>slog2info</code> Critical Fault Correlator</h2>
+                  <p class="card-sub">Cross-links Sev 0–2 kernel/service faults with IPC WCET breaches and deadlocks</p>
+                </div>
+                <div class="filter-pills" id="slog2-sev-filters">
+                  <button class="pill-btn active" data-sev="ALL">All</button>
+                  <button class="pill-btn" data-sev="CRIT">Sev 0–2 Crit</button>
+                  <button class="pill-btn" data-sev="WARN">Sev 3 Warn</button>
+                  <button class="pill-btn" data-sev="INFO">Sev 4–5 Info</button>
+                </div>
+              </div>
+              <div class="correlations-box" id="slog2-correlations"></div>
+              <div class="slog2-search-row">
+                <input type="search" id="slog2-search" placeholder="Filter slog2 messages, subsystem, or PID...">
+              </div>
+              <div class="table-scroll slog2-scroll">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Timestamp</th>
+                      <th>BufID</th>
+                      <th>Subsystem</th>
+                      <th>Sev</th>
+                      <th>Message</th>
+                    </tr>
+                  </thead>
+                  <tbody id="slog2-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Markdown RTOS Audit Report</h2>
+                  <p class="card-sub">Ready for GitHub PR checks, ISO 26262 / IEC 62304 artifacts, or CI summaries</p>
+                </div>
+                <div class="toolbar-inline">
+                  <button class="btn btn-sm btn-secondary" id="btn-copy-md">Copy Markdown</button>
+                  <button class="btn btn-sm btn-primary" id="btn-download-md-tab3">Download .md</button>
+                </div>
+              </div>
+              <pre class="code-block report-preview" id="markdown-report-preview"></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: INTERACTIVE 6-STEP QNX 8.0 CODELAB ==================== -->
+      <section class="tab-panel" id="panel-codelab" role="tabpanel">
+        <div class="card codelab-hero">
+          <div class="codelab-hero-left">
+            <div class="brand-row">
+              <span class="badge badge-cyan">INTERACTIVE QNX 8.0 CODELAB</span>
+              <span class="badge badge-green">~15 MIN HANDS-ON</span>
+              <span class="badge badge-amber">QEMU x86_64 &amp; RPi 5 aarch64le</span>
+            </div>
+            <h2>From Bare QNX 8.0 QEMU Boot to Deterministic Real-Time IPC &amp; Hardened IFS</h2>
+            <p class="card-sub">Build a least-privilege QNX 8.0 C microservice, lint its <code>mkifs</code>/<code>secpol</code> manifest, capture <code>tracelogger</code> + <code>pidin</code> + <code>slog2info</code>, reproduce a real 4,820 µs Priority Inversion bug, and prove the 18 µs Priority Inheritance fix.</p>
+          </div>
+          <div class="codelab-progress-box">
+            <div class="progress-head">
+              <span>Codelab Progress</span>
+              <strong id="codelab-progress-label">0 / 6 Steps Completed</strong>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="codelab-progress-fill" style="width: 0%"></div>
+            </div>
+            <div class="codelab-progress-actions">
+              <a class="btn btn-sm btn-secondary" href="./CODELAB.md" target="_blank" rel="noopener">Open CODELAB.md</a>
+              <button class="btn btn-sm btn-secondary" id="btn-reset-codelab">Reset Progress</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="codelab-layout">
+          <aside class="codelab-sidebar" id="codelab-step-list" aria-label="Codelab steps"></aside>
+          <article class="card codelab-content" id="codelab-step-detail"></article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>QNX-PULSE v1.0.0 · Pure Zero-Dependency QNX SDP 8.0 Host Developer Studio (MIT License)</span>
+      <span>Built for QNX Global Hackathon 2026 · Track 4 (Developer Tooling) &amp; Best Codelab</span>
+    </footer>
+  </div>
+
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="./src/ui/app.js"></script>
+</body>
+</html>

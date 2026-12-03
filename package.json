@@ -1,0 +1,18 @@
+{
+  "name": "qnx-pulse",
+  "version": "1.0.0",
+  "description": "QNX 8.0 Host Developer Studio: mkifs/secpol Linter, traceprinter/pidin/slog2 Real-Time IPC & Priority-Inversion Debugger, QEMU Launcher & Interactive Codelab",
+  "type": "module",
+  "bin": {
+    "qnx-pulse": "./src/cli.js"
+  },
+  "scripts": {
+    "start": "node src/server/server.js",
+    "audit:sample": "node src/cli.js audit --buildfile qnx-target/qnx8_qemu_x86_64.build --trace samples/adas_brake_trace.txt --pidin samples/adas_pidin.txt --slog2 samples/adas_slog2.txt --wcet-us 500",
+    "test": "node --test \"tests/*.test.mjs\""
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

@@ -1,0 +1,40 @@
+# QNX SDP 8.0 QEMU x86_64 Multiboot Image Buildfile (Instrumented Microkernel + Least-Privilege IPC)
+# Build:  mkifs -M qnx8_qemu_x86_64.build qnx8_pulse_x86_64.ifs
+# Launch: qemu-system-x86_64 -kernel qnx8_pulse_x86_64.ifs -serial stdio -m 512M -smp 4
+
+[virtual=x86_64,multiboot] boot = {
+    startup-x86 -D 8250
+    PATH=/proc/boot:/bin:/usr/bin LD_LIBRARY_PATH=/proc/boot:/usr/lib procnto-smp-instr
+}
+
+[+script] init = {
+    slogger2 -U 21:21 &
+    waitfor /dev/slog2 4
+
+    secpolpush /etc/system/config/sensor_policy.secpol
+    display_msg "=== QNX SDP 8.0 QNX-PULSE RTOS Target Booting on QEMU x86_64 ==="
+
+    tracelogger -n 1 -s 5 -f /tmp/adas_brake.kev &
+    /usr/bin/qnx8_rt_sensor_ipc &
+    waitfor /proc/boot/sh 2
+    sh &
+}
+
+[type=dir] /bin
+[type=dir] /sbin
+[type=dir] /tmp
+[type=dir] /usr/bin
+[type=dir] /usr/lib
+[type=dir] /etc/system/config
+
+[uid=0 gid=0 perms=0755]
+/bin/sh=/proc/boot/sh
+/bin/pidin=pidin
+/bin/slog2info=slog2info
+/bin/tracelogger=tracelogger
+/bin/traceprinter=traceprinter
+/sbin/secpolpush=secpolpush
+
+[uid=1000 gid=1000 perms=0555]
+/usr/bin/qnx8_rt_sensor_ipc=build/x86_64/qnx8_rt_sensor_ipc
+/etc/system/config/sensor_policy.secpol=sensor_policy.secpol

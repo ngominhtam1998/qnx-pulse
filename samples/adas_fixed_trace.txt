@@ -1,0 +1,125 @@
+# QNX SDP 8.0 traceprinter capture — Automotive ADAS Brake-by-Wire (FIXED: ChannelCreate(0) Priority Inheritance)
+# Target: QEMU x86_64 4-core SMP (procnto-smp-instr) | WCET Budget: 500 us
+# QNX microkernel boosts actuator_srv from prio 20 -> 58 on MSG_RECEIVEV; lidar_diag_bg (prio 35) cannot preempt it!
+t:0x0001 CPU:00 USR:00000000.000040s THREAD THRUNNING pid:41002 tid:1 prio:58 proc:adas_brake_ctl
+t:0x0002 CPU:01 USR:00000000.000050s THREAD THRUNNING pid:41005 tid:1 prio:28 proc:can_gateway
+t:0x0003 CPU:02 USR:00000000.000060s THREAD THRUNNING pid:41006 tid:1 prio:42 proc:radar_fusion
+t:0x0004 CPU:00 USR:00000000.000100s COMM   MSG_SENDV pid:41002 tid:1 prio:58 rcv_pid:41001 chid:1 seq:1 proc:adas_brake_ctl
+t:0x0005 CPU:00 USR:00000000.000101s THREAD THREPLY   pid:41002 tid:1 prio:58 proc:adas_brake_ctl
+t:0x0006 CPU:00 USR:00000000.000103s THREAD THRUNNING pid:41001 tid:1 prio:58 proc:actuator_srv
+t:0x0007 CPU:00 USR:00000000.000104s COMM   MSG_RECEIVEV pid:41001 tid:1 prio:58 client_pid:41002 seq:1 proc:actuator_srv
+t:0x0008 CPU:00 USR:00000000.000116s COMM   MSG_REPLYV pid:41001 tid:1 prio:58 client_pid:41002 seq:1 proc:actuator_srv
+t:0x0009 CPU:00 USR:00000000.000117s THREAD THRECEIVE pid:41001 tid:1 prio:20 proc:actuator_srv
+t:0x0010 CPU:00 USR:00000000.000118s THREAD THRUNNING pid:41002 tid:1 prio:58 proc:adas_brake_ctl
+t:0x0011 CPU:00 USR:00000000.000175s THREAD THNANOSLEEP pid:41002 tid:1 prio:58 proc:adas_brake_ctl
+t:0x0012 CPU:01 USR:00000000.000650s THREAD THNANOSLEEP pid:41005 tid:1 prio:28 proc:can_gateway
+t:0x0013 CPU:02 USR:00000000.000900s THREAD THNANOSLEEP pid:41006 tid:1 prio:42 proc:radar_fusion
+t:0x0014 CPU:00 USR:00000000.002060s THREAD THRUNNING pid:41002 tid:1 prio:58 proc:adas_brake_ctl
+t:0x0015 CPU:00 USR:00000000.002100s COMM   MSG_SENDV pid:41002 tid:1 prio:58 rcv_pid:41001 chid:1 seq:2 proc:adas_brake_ctl
+t:0x0016 CPU:00 USR:00000000.002101s THREAD THREPLY   pid:41002 tid:1 prio:58 proc:adas_brake_ctl
+t:0x0017 CPU:00 USR:00000000.002103s THREAD THRUNNING pid:41001 tid:1 prio:58 proc:actuator_srv
+t:0x0018 CPU:00 USR:00000000.002104s COMM   MSG_RECEIVEV pid:41001 tid:1 prio:58 client_pid:41002 seq:2 proc:actuator_srv
+t:0x0019 CPU:00 USR:00000000.002115s COMM   MSG_REPLYV pid:41001 tid:1 prio:58 client_pid:41002 seq:2 proc:actuator_srv
+t:0x0020 CPU:00 USR:00000000.002116s THREAD THRECEIVE pid:41001 tid:1 prio:20 proc:actuator_srv
+t:0x0021 CPU:00 USR:00000000.002117s THREAD THRUNNING pid:41002 tid:1 prio:58 proc:adas_brake_ctl
+t:0x0022 CPU:00 USR:00000000.002180s THREAD THNANOSLEEP pid:41002 tid:1 prio:58 proc:adas_brake_ctl
+t:0x0023 CPU:00 USR:00000000.004060s THREAD THRUNNING pid:41002 tid:1 prio:58 proc:adas_brake_ctl
+t:0x0024 CPU:00 USR:00000000.004100s COMM   MSG_SENDV pid:41002 tid:1 prio:58 rcv_pid:41001 chid:1 seq:3 proc:adas_brake_ctl
+t:0x0025 CPU:00 USR:00000000.004101s THREAD THREPLY   pid:41002 tid:1 prio:58 proc:adas_brake_ctl
+t:0x0026 CPU:00 USR:00000000.004103s THREAD THRUNNING pid:41001 tid:1 prio:58 proc:actuator_srv
+t:0x0027 CPU:00 USR:00000000.004104s COMM   MSG_RECEIVEV pid:41001 tid:1 prio:58 client_pid:41002 seq:3 proc:actuator_srv
+t:0x0028 CPU:00 USR:00000000.004117s COMM   MSG_REPLYV pid:41001 tid:1 prio:58 client_pid:41002 seq:3 proc:actuator_srv
+t:0x0029 CPU:00 USR:00000000.004118s THREAD THRECEIVE pid:41001 tid:1 prio:20 proc:actuator_srv
+t:0x0030 CPU:00 USR:00000000.004119s THREAD THRUNNING pid:41002 tid:1 prio:58 proc:adas_brake_ctl
+t:0x0031 CPU:00 USR:00000000.004190s THREAD THNANOSLEEP pid:41002 tid:1 prio:58 proc:adas_brake_ctl
+t:0x0032 CPU:00 USR:00000000.006050s THREAD THRUNNING pid:41002 tid:1 prio:58 proc:adas_brake_ctl
+t:0x0033 CPU:00 USR:00000000.006100s COMM   MSG_SENDV pid:41002 tid:1 prio:58 rcv_pid:41001 chid:1 seq:4 proc:adas_brake_ctl
+t:0x0034 CPU:00 USR:00000000.006101s THREAD THREPLY   pid:41002 tid:1 prio:58 proc:adas_brake_ctl
+t:0x0035 CPU:00 USR:00000000.006103s THREAD THRUNNING pid:41001 tid:1 prio:58 proc:actuator_srv
+t:0x0036 CPU:00 USR:00000000.006104s COMM   MSG_RECEIVEV pid:41001 tid:1 prio:58 client_pid:41002 seq:4 proc:actuator_srv
+t:0x0037 CPU:00 USR:00000000.006118s COMM   MSG_REPLYV pid:41001 tid:1 prio:58 client_pid:41002 seq:4 proc:actuator_srv
+t:0x0038 CPU:00 USR:00000000.006119s THREAD THRECEIVE pid:41001 tid:1 prio:20 proc:actuator_srv
+t:0x0039 CPU:00 USR:00000000.006120s THREAD THRUNNING pid:41002 tid:1 prio:58 proc:adas_brake_ctl
+t:0x0040 CPU:00 USR:00000000.006185s THREAD THNANOSLEEP pid:41002 tid:1 prio:58 proc:adas_brake_ctl
+t:0x0041 CPU:00 USR:00000000.006190s THREAD THRUNNING pid:41009 tid:1 prio:35 proc:lidar_diag_bg
+t:0x0042 CPU:01 USR:00000000.006500s THREAD THRUNNING pid:41005 tid:1 prio:28 proc:can_gateway
+t:0x0043 CPU:02 USR:00000000.007000s THREAD THRUNNING pid:41006 tid:1 prio:42 proc:radar_fusion
+t:0x0044 CPU:00 USR:00000000.007950s THREAD THNANOSLEEP pid:41009 tid:1 prio:35 proc:lidar_diag_bg
+t:0x0045 CPU:01 USR:00000000.008200s THREAD THNANOSLEEP pid:41005 tid:1 prio:28 proc:can_gateway
+t:0x0046 CPU:02 USR:00000000.009400s THREAD THNANOSLEEP pid:41006 tid:1 prio:42 proc:radar_fusion
+t:0x0047 CPU:00 USR:00000000.008060s THREAD THRUNNING pid:41002 tid:1 prio:58 proc:adas_brake_ctl
+t:0x0048 CPU:00 USR:00000000.008100s COMM   MSG_SENDV pid:41002 tid:1 prio:58 rcv_pid:41001 chid:1 seq:5 proc:adas_brake_ctl
+t:0x0049 CPU:00 USR:00000000.008101s THREAD THREPLY   pid:41002 tid:1 prio:58 proc:adas_brake_ctl
+t:0x0050 CPU:00 USR:00000000.008103s THREAD THRUNNING pid:41001 tid:1 prio:58 proc:actuator_srv
+t:0x0051 CPU:00 USR:00000000.008104s COMM   MSG_RECEIVEV pid:41001 tid:1 prio:58 client_pid:41002 seq:5 proc:actuator_srv
+t:0x0052 CPU:00 USR:00000000.008116s COMM   MSG_REPLYV pid:41001 tid:1 prio:58 client_pid:41002 seq:5 proc:actuator_srv
+t:0x0053 CPU:00 USR:00000000.008117s THREAD THRECEIVE pid:41001 tid:1 prio:20 proc:actuator_srv
+t:0x0054 CPU:00 USR:00000000.008118s THREAD THRUNNING pid:41002 tid:1 prio:58 proc:adas_brake_ctl
+t:0x0055 CPU:00 USR:00000000.008180s THREAD THNANOSLEEP pid:41002 tid:1 prio:58 proc:adas_brake_ctl
+t:0x0056 CPU:00 USR:00000000.010060s THREAD THRUNNING pid:41002 tid:1 prio:58 proc:adas_brake_ctl
+t:0x0057 CPU:00 USR:00000000.010100s COMM   MSG_SENDV pid:41002 tid:1 prio:58 rcv_pid:41001 chid:1 seq:6 proc:adas_brake_ctl
+t:0x0058 CPU:00 USR:00000000.010101s THREAD THREPLY   pid:41002 tid:1 prio:58 proc:adas_brake_ctl
+t:0x0059 CPU:00 USR:00000000.010103s THREAD THRUNNING pid:41001 tid:1 prio:58 proc:actuator_srv
+t:0x0060 CPU:00 USR:00000000.010104s COMM   MSG_RECEIVEV pid:41001 tid:1 prio:58 client_pid:41002 seq:6 proc:actuator_srv
+t:0x0061 CPU:00 USR:00000000.010115s COMM   MSG_REPLYV pid:41001 tid:1 prio:58 client_pid:41002 seq:6 proc:actuator_srv
+t:0x0062 CPU:00 USR:00000000.010116s THREAD THRECEIVE pid:41001 tid:1 prio:20 proc:actuator_srv
+t:0x0063 CPU:00 USR:00000000.010117s THREAD THRUNNING pid:41002 tid:1 prio:58 proc:adas_brake_ctl
+t:0x0064 CPU:00 USR:00000000.010185s THREAD THNANOSLEEP pid:41002 tid:1 prio:58 proc:adas_brake_ctl
+t:0x0065 CPU:00 USR:00000000.012060s THREAD THRUNNING pid:41002 tid:1 prio:58 proc:adas_brake_ctl
+t:0x0066 CPU:00 USR:00000000.012100s COMM   MSG_SENDV pid:41002 tid:1 prio:58 rcv_pid:41001 chid:1 seq:7 proc:adas_brake_ctl
+t:0x0067 CPU:00 USR:00000000.012101s THREAD THREPLY   pid:41002 tid:1 prio:58 proc:adas_brake_ctl
+t:0x0068 CPU:00 USR:00000000.012103s THREAD THRUNNING pid:41001 tid:1 prio:58 proc:actuator_srv
+t:0x0069 CPU:00 USR:00000000.012104s COMM   MSG_RECEIVEV pid:41001 tid:1 prio:58 client_pid:41002 seq:7 proc:actuator_srv
+t:0x0070 CPU:00 USR:00000000.012118s COMM   MSG_REPLYV pid:41001 tid:1 prio:58 client_pid:41002 seq:7 proc:actuator_srv
+t:0x0071 CPU:00 USR:00000000.012119s THREAD THRECEIVE pid:41001 tid:1 prio:20 proc:actuator_srv
+t:0x0072 CPU:00 USR:00000000.012120s THREAD THRUNNING pid:41002 tid:1 prio:58 proc:adas_brake_ctl
+t:0x0073 CPU:00 USR:00000000.012190s THREAD THNANOSLEEP pid:41002 tid:1 prio:58 proc:adas_brake_ctl
+t:0x0074 CPU:00 USR:00000000.012210s THREAD THRUNNING pid:41009 tid:1 prio:35 proc:lidar_diag_bg
+t:0x0075 CPU:00 USR:00000000.013850s THREAD THNANOSLEEP pid:41009 tid:1 prio:35 proc:lidar_diag_bg
+t:0x0076 CPU:00 USR:00000000.014060s THREAD THRUNNING pid:41002 tid:1 prio:58 proc:adas_brake_ctl
+t:0x0077 CPU:00 USR:00000000.014100s COMM   MSG_SENDV pid:41002 tid:1 prio:58 rcv_pid:41001 chid:1 seq:8 proc:adas_brake_ctl
+t:0x0078 CPU:00 USR:00000000.014101s THREAD THREPLY   pid:41002 tid:1 prio:58 proc:adas_brake_ctl
+t:0x0079 CPU:00 USR:00000000.014103s THREAD THRUNNING pid:41001 tid:1 prio:58 proc:actuator_srv
+t:0x0080 CPU:00 USR:00000000.014104s COMM   MSG_RECEIVEV pid:41001 tid:1 prio:58 client_pid:41002 seq:8 proc:actuator_srv
+t:0x0081 CPU:00 USR:00000000.014117s COMM   MSG_REPLYV pid:41001 tid:1 prio:58 client_pid:41002 seq:8 proc:actuator_srv
+t:0x0082 CPU:00 USR:00000000.014118s THREAD THRECEIVE pid:41001 tid:1 prio:20 proc:actuator_srv
+t:0x0083 CPU:00 USR:00000000.014119s THREAD THRUNNING pid:41002 tid:1 prio:58 proc:adas_brake_ctl
+t:0x0084 CPU:00 USR:00000000.014180s THREAD THNANOSLEEP pid:41002 tid:1 prio:58 proc:adas_brake_ctl
+t:0x0085 CPU:03 USR:00000000.014400s THREAD THRUNNING pid:41003 tid:1 prio:15 proc:slogger2
+t:0x0086 CPU:03 USR:00000000.014800s THREAD THRECEIVE pid:41003 tid:1 prio:15 proc:slogger2
+t:0x0087 CPU:00 USR:00000000.016060s THREAD THRUNNING pid:41002 tid:1 prio:58 proc:adas_brake_ctl
+t:0x0088 CPU:00 USR:00000000.016100s COMM   MSG_SENDV pid:41002 tid:1 prio:58 rcv_pid:41001 chid:1 seq:9 proc:adas_brake_ctl
+t:0x0089 CPU:00 USR:00000000.016101s THREAD THREPLY   pid:41002 tid:1 prio:58 proc:adas_brake_ctl
+t:0x0090 CPU:00 USR:00000000.016103s THREAD THRUNNING pid:41001 tid:1 prio:58 proc:actuator_srv
+t:0x0091 CPU:00 USR:00000000.016104s COMM   MSG_RECEIVEV pid:41001 tid:1 prio:58 client_pid:41002 seq:9 proc:actuator_srv
+t:0x0092 CPU:00 USR:00000000.016114s COMM   MSG_REPLYV pid:41001 tid:1 prio:58 client_pid:41002 seq:9 proc:actuator_srv
+t:0x0093 CPU:00 USR:00000000.016115s THREAD THRECEIVE pid:41001 tid:1 prio:20 proc:actuator_srv
+t:0x0094 CPU:00 USR:00000000.016116s THREAD THRUNNING pid:41002 tid:1 prio:58 proc:adas_brake_ctl
+t:0x0095 CPU:00 USR:00000000.016180s THREAD THNANOSLEEP pid:41002 tid:1 prio:58 proc:adas_brake_ctl
+t:0x0096 CPU:00 USR:00000000.018060s THREAD THRUNNING pid:41002 tid:1 prio:58 proc:adas_brake_ctl
+t:0x0097 CPU:00 USR:00000000.018100s COMM   MSG_SENDV pid:41002 tid:1 prio:58 rcv_pid:41001 chid:1 seq:10 proc:adas_brake_ctl
+t:0x0098 CPU:00 USR:00000000.018101s THREAD THREPLY   pid:41002 tid:1 prio:58 proc:adas_brake_ctl
+t:0x0099 CPU:00 USR:00000000.018103s THREAD THRUNNING pid:41001 tid:1 prio:58 proc:actuator_srv
+t:0x0100 CPU:00 USR:00000000.018104s COMM   MSG_RECEIVEV pid:41001 tid:1 prio:58 client_pid:41002 seq:10 proc:actuator_srv
+t:0x0101 CPU:00 USR:00000000.018116s COMM   MSG_REPLYV pid:41001 tid:1 prio:58 client_pid:41002 seq:10 proc:actuator_srv
+t:0x0102 CPU:00 USR:00000000.018117s THREAD THRECEIVE pid:41001 tid:1 prio:20 proc:actuator_srv
+t:0x0103 CPU:00 USR:00000000.018118s THREAD THRUNNING pid:41002 tid:1 prio:58 proc:adas_brake_ctl
+t:0x0104 CPU:00 USR:00000000.018185s THREAD THNANOSLEEP pid:41002 tid:1 prio:58 proc:adas_brake_ctl
+t:0x0105 CPU:00 USR:00000000.020060s THREAD THRUNNING pid:41002 tid:1 prio:58 proc:adas_brake_ctl
+t:0x0106 CPU:00 USR:00000000.020100s COMM   MSG_SENDV pid:41002 tid:1 prio:58 rcv_pid:41001 chid:1 seq:11 proc:adas_brake_ctl
+t:0x0107 CPU:00 USR:00000000.020101s THREAD THREPLY   pid:41002 tid:1 prio:58 proc:adas_brake_ctl
+t:0x0108 CPU:00 USR:00000000.020103s THREAD THRUNNING pid:41001 tid:1 prio:58 proc:actuator_srv
+t:0x0109 CPU:00 USR:00000000.020104s COMM   MSG_RECEIVEV pid:41001 tid:1 prio:58 client_pid:41002 seq:11 proc:actuator_srv
+t:0x0110 CPU:00 USR:00000000.020117s COMM   MSG_REPLYV pid:41001 tid:1 prio:58 client_pid:41002 seq:11 proc:actuator_srv
+t:0x0111 CPU:00 USR:00000000.020118s THREAD THRECEIVE pid:41001 tid:1 prio:20 proc:actuator_srv
+t:0x0112 CPU:00 USR:00000000.020119s THREAD THRUNNING pid:41002 tid:1 prio:58 proc:adas_brake_ctl
+t:0x0113 CPU:00 USR:00000000.020185s THREAD THNANOSLEEP pid:41002 tid:1 prio:58 proc:adas_brake_ctl
+t:0x0114 CPU:00 USR:00000000.022060s THREAD THRUNNING pid:41002 tid:1 prio:58 proc:adas_brake_ctl
+t:0x0115 CPU:00 USR:00000000.022100s COMM   MSG_SENDV pid:41002 tid:1 prio:58 rcv_pid:41001 chid:1 seq:12 proc:adas_brake_ctl
+t:0x0116 CPU:00 USR:00000000.022101s THREAD THREPLY   pid:41002 tid:1 prio:58 proc:adas_brake_ctl
+t:0x0117 CPU:00 USR:00000000.022103s THREAD THRUNNING pid:41001 tid:1 prio:58 proc:actuator_srv
+t:0x0118 CPU:00 USR:00000000.022104s COMM   MSG_RECEIVEV pid:41001 tid:1 prio:58 client_pid:41002 seq:12 proc:actuator_srv
+t:0x0119 CPU:00 USR:00000000.022118s COMM   MSG_REPLYV pid:41001 tid:1 prio:58 client_pid:41002 seq:12 proc:actuator_srv
+t:0x0120 CPU:00 USR:00000000.022119s THREAD THRECEIVE pid:41001 tid:1 prio:20 proc:actuator_srv
+t:0x0121 CPU:00 USR:00000000.022120s THREAD THRUNNING pid:41002 tid:1 prio:58 proc:adas_brake_ctl
+t:0x0122 CPU:00 USR:00000000.022190s THREAD THNANOSLEEP pid:41002 tid:1 prio:58 proc:adas_brake_ctl
